@@ -1,36 +1,43 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Rock Paper Scissors</title>
-  <link rel="stylesheet" href="12-rock-paper-scissors.css">
-</head>
-<body>
-  
-  <p class="title">Rock Paper Scissors</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A small Rock, Paper, Scissors game built with vanilla JavaScript." />
+    <title>Rock, Paper, Scissors | Abdullah Sattorov</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="game-logic.js" defer></script>
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="game" aria-labelledby="game-title">
+        <p class="eyebrow">VANILLA JAVASCRIPT</p>
+        <h1 id="game-title">Rock, Paper, Scissors</h1>
+        <p class="intro">Choose a move. The score stays on this device.</p>
 
-  <button onclick="makeMove('rock');" class="move-button js-rock-button">
-    <img class="move-icon" src="rock-emoji.png">
-  </button>
+        <div class="moves" aria-label="Choose your move">
+          <button class="move-button" type="button" data-move="rock" aria-label="Choose rock">
+            <span aria-hidden="true">✊</span><small>Rock</small>
+          </button>
+          <button class="move-button" type="button" data-move="paper" aria-label="Choose paper">
+            <span aria-hidden="true">✋</span><small>Paper</small>
+          </button>
+          <button class="move-button" type="button" data-move="scissors" aria-label="Choose scissors">
+            <span aria-hidden="true">✌️</span><small>Scissors</small>
+          </button>
+        </div>
 
-  <button class="move-button js-paper-button">
-    <img class="move-icon" src="paper-emoji.png">
-  </button>
+        <p class="result" id="result" aria-live="polite">Make your first move.</p>
+        <p class="round" id="round" aria-live="polite"></p>
+        <p class="score" id="score" aria-live="polite"></p>
 
-  <button  class="move-button js-scissors-button">
-    <img class="move-icon" src="scissors-emoji.png">
-  </button>
-
-  <p class="result js-result"></p>
-  <p class="js-moves-chosen"></p>
-
-  <p class="score js-score"></p>
-  <button class="reset-score-button" onclick="resetScore();">
-    Reset Score
-  </button>
-
-
-  <button class="auto-play-button" onclick="autoPlay()">Auto Play</button>
-
-  <script src="12-rock-paper-scissors.js"></script>
-</body>
+        <div class="actions">
+          <button class="secondary-button" id="reset" type="button">Reset score</button>
+          <button class="primary-button" id="autoplay" type="button" aria-pressed="false">Auto play</button>
+        </div>
+        <p class="hint">Keyboard: R, P, or S</p>
+      </section>
+    </main>
+  </body>
 </html>
